@@ -1,0 +1,828 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+--blue:#2563EB;--blue-light:#EFF4FF;--blue-dark:#1D4ED8;
+--green:#10B981;--green-light:#ECFDF5;
+--red:#EF4444;--amber:#F59E0B;
+--dark:#0F172A;--dark2:#1E293B;--mid:#64748B;--light:#94A3B8;
+--bg:#F8FAFF;--card:#FFFFFF;--border:#E8EEF6;
+--r:18px;--rs:12px;--font:'DM Sans',sans-serif;
+}
+body{background:#1a1a2e;display:flex;align-items:center;justify-content:center;min-height:600px;font-family:var(--font);padding:20px 0}
+.phone{width:375px;height:780px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.5),0 0 0 8px #2a2a3e,0 0 0 10px #1a1a2e,inset 0 0 0 1px rgba(255,255,255,0.1)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0F172A;border-radius:0 0 18px 18px;z-index:100;display:flex;align-items:center;justify-content:center}
+.notch-cam{width:10px;height:10px;background:#1a1a2e;border-radius:50%;border:2px solid #333}
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 0.35s ease,transform 0.35s ease;transform:translateX(30px);overflow-y:auto;overflow-x:hidden}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.screen::-webkit-scrollbar{display:none}
+.status-bar{height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 6px;position:sticky;top:0;z-index:50}
+.status-time{font-size:15px;font-weight:600;color:var(--dark)}
+.status-icons{display:flex;gap:6px;align-items:center}
+.sb-ico{font-size:13px;color:var(--dark)}
+.content{padding:0 20px 100px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:375px;height:80px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 10px 10px;z-index:200;border-radius:0 0 44px 44px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px;border-radius:12px;cursor:pointer;transition:all 0.2s;min-width:56px}
+.nav-item.active{background:var(--blue-light)}
+.nav-icon{font-size:20px;line-height:1}
+.nav-label{font-size:10px;font-weight:500;color:var(--mid)}
+.nav-item.active .nav-label{color:var(--blue)}
+.nav-item:active{transform:scale(0.92)}
+
+/* Splash */
+#splash{background:linear-gradient(145deg,#1E3A8A 0%,#2563EB 50%,#1D4ED8 100%)}
+.splash-bg{position:absolute;inset:0;overflow:hidden}
+.splash-circle{position:absolute;border-radius:50%;opacity:0.12}
+.sc1{width:300px;height:300px;background:white;top:-100px;right:-80px}
+.sc2{width:200px;height:200px;background:white;bottom:100px;left:-60px}
+.sc3{width:150px;height:150px;background:#10B981;bottom:200px;right:20px}
+.splash-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px}
+.splash-logo{width:80px;height:80px;background:rgba(255,255,255,0.15);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:36px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25)}
+.splash-title{font-family:'DM Serif Display',serif;font-size:32px;color:white;text-align:center;letter-spacing:-0.5px}
+.splash-tag{font-size:14px;color:rgba(255,255,255,0.7);letter-spacing:1px;text-transform:uppercase;font-weight:400}
+.splash-loader{width:48px;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;margin-top:40px}
+.splash-fill{height:100%;background:white;border-radius:2px;animation:load 2s ease forwards}
+@keyframes load{0%{width:0}100%{width:100%}}
+.splash-btn{margin-top:50px;background:white;color:var(--blue);border:none;padding:16px 48px;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.splash-btn:active{transform:scale(0.96)}
+
+/* Login */
+#login{background:var(--bg)}
+.login-hero{background:linear-gradient(135deg,#2563EB,#1D4ED8);height:220px;border-radius:0 0 36px 36px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.lh-circle{position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);top:-60px;right:-40px}
+.lh-circle2{position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);bottom:-40px;left:-20px}
+.login-hero h2{font-family:'DM Serif Display',serif;font-size:28px;color:white;position:relative}
+.login-hero p{font-size:13px;color:rgba(255,255,255,0.65);position:relative}
+.login-form{padding:28px 20px}
+.form-group{margin-bottom:16px}
+.form-label{font-size:12px;font-weight:600;color:var(--mid);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:block}
+.form-input{width:100%;background:white;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;font-size:15px;font-family:var(--font);color:var(--dark);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,0.08)}
+.btn-primary{width:100%;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:white;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:8px;box-shadow:0 6px 20px rgba(37,99,235,0.35)}
+.btn-primary:active{transform:scale(0.98);box-shadow:0 2px 8px rgba(37,99,235,0.2)}
+.login-footer{text-align:center;margin-top:20px}
+.login-footer p{font-size:14px;color:var(--mid)}
+.login-footer a{color:var(--blue);font-weight:600;cursor:pointer}
+.forgot{text-align:right;margin-top:-8px;margin-bottom:16px}
+.forgot a{font-size:13px;color:var(--blue);cursor:pointer}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0}
+.divider span{font-size:13px;color:var(--light)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.social-btns{display:flex;gap:12px}
+.btn-social{flex:1;background:white;border:1.5px solid var(--border);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--dark);font-family:var(--font);transition:all 0.2s}
+.btn-social:active{transform:scale(0.97);background:#f8faff}
+
+/* Dashboard */
+#dashboard{background:var(--bg)}
+.dash-header{background:linear-gradient(145deg,#1E3A8A,#2563EB);padding:44px 20px 28px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.dh-bg{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.06);top:-80px;right:-60px}
+.dh-bg2{position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(16,185,129,0.15);bottom:-50px;left:30px}
+.dh-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative}
+.dh-greeting p{font-size:13px;color:rgba(255,255,255,0.65)}
+.dh-greeting h3{font-size:20px;color:white;font-weight:600}
+.dh-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.balance-card{background:rgba(255,255,255,0.1);border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,0.15);position:relative}
+.bc-label{font-size:12px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.bc-amount{font-family:'DM Serif Display',serif;font-size:38px;color:white;margin-bottom:16px}
+.bc-row{display:flex;gap:20px}
+.bc-item{flex:1}
+.bc-item-label{font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:3px}
+.bc-item-val{font-size:16px;font-weight:600;color:white}
+.bc-item-val.income{color:#6EE7B7}
+.bc-item-val.expense{color:#FCA5A5}
+.savings-section{margin:20px 0 0}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:17px;font-weight:600;color:var(--dark)}
+.section-link{font-size:13px;color:var(--blue);font-weight:500;cursor:pointer}
+.savings-card{background:white;border-radius:20px;padding:18px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.savings-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.savings-goal{font-size:14px;font-weight:500;color:var(--dark)}
+.savings-pct{font-size:13px;color:var(--mid)}
+.prog-bar{height:8px;background:#F1F5F9;border-radius:4px;overflow:hidden;margin-bottom:6px}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#10B981,#059669);transition:width 0.8s ease}
+.prog-fill.blue{background:linear-gradient(90deg,#2563EB,#1D4ED8)}
+.prog-fill.amber{background:linear-gradient(90deg,#F59E0B,#D97706)}
+.prog-labels{display:flex;justify-content:space-between}
+.prog-labels span{font-size:11px;color:var(--mid)}
+.quick-actions{margin-top:20px}
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa-btn{background:white;border:1px solid var(--border);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.qa-btn:active{transform:scale(0.95);box-shadow:none}
+.qa-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.qa-icon.blue{background:var(--blue-light)}
+.qa-icon.green{background:var(--green-light)}
+.qa-icon.purple{background:#F3F0FF}
+.qa-label{font-size:11px;font-weight:500;color:var(--dark);text-align:center}
+.txn-list{margin-top:20px}
+.txn-item{background:white;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
+.txn-item:active{transform:scale(0.98);background:#f8faff}
+.txn-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.txn-info{flex:1}
+.txn-name{font-size:14px;font-weight:500;color:var(--dark)}
+.txn-cat{font-size:12px;color:var(--mid);margin-top:2px}
+.txn-amount{font-size:15px;font-weight:600}
+.txn-amount.pos{color:var(--green)}
+.txn-amount.neg{color:var(--red)}
+
+/* Expenses */
+#expenses{background:var(--bg)}
+.exp-header{background:linear-gradient(145deg,#1E3A8A,#2563EB);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.exp-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.exp-header p{font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px}
+.chart-card{background:white;border-radius:20px;margin:16px 0;padding:20px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.chart-title{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:16px}
+.pie-wrap{display:flex;align-items:center;gap:20px}
+.pie-svg{flex-shrink:0}
+.pie-legend{flex:1;display:flex;flex-direction:column;gap:8px}
+.legend-item{display:flex;align-items:center;gap:8px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-text{flex:1;font-size:12px;color:var(--mid)}
+.legend-val{font-size:12px;font-weight:600;color:var(--dark)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.cat-card{background:white;border-radius:16px;padding:14px 10px;text-align:center;border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
+.cat-card:active{transform:scale(0.95)}
+.cat-card.selected{border-color:var(--blue);background:var(--blue-light)}
+.cat-emoji{font-size:24px;margin-bottom:6px}
+.cat-name{font-size:11px;font-weight:500;color:var(--mid);margin-bottom:2px}
+.cat-amount{font-size:13px;font-weight:700;color:var(--dark)}
+.fab{position:fixed;bottom:90px;right:calc(50% - 175px);width:52px;height:52px;background:linear-gradient(135deg,#2563EB,#1D4ED8);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,0.4);transition:all 0.2s;z-index:150}
+.fab:active{transform:scale(0.92)}
+
+/* Income */
+#income{background:var(--bg)}
+.inc-header{background:linear-gradient(145deg,#065F46,#10B981);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.inc-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.inc-header p{font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px}
+.total-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;margin-top:12px}
+.total-badge span{font-size:14px;font-weight:600;color:white}
+.inc-card{background:white;border-radius:20px;padding:16px;border:1px solid var(--border);margin-bottom:10px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.inc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.inc-info{flex:1}
+.inc-name{font-size:15px;font-weight:500;color:var(--dark)}
+.inc-sub{font-size:12px;color:var(--mid);margin-top:2px}
+.inc-amount{font-size:17px;font-weight:700;color:var(--green)}
+.bar-chart{background:white;border-radius:20px;padding:20px;border:1px solid var(--border);margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:100px;margin-top:12px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#10B981,#059669);transition:height 0.6s ease}
+.bar-label{font-size:10px;color:var(--mid)}
+
+/* Budget */
+#budget{background:var(--bg)}
+.bud-header{background:linear-gradient(145deg,#4C1D95,#7C3AED);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.bud-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.bud-card{background:white;border-radius:20px;padding:18px;border:1px solid var(--border);margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.bud-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bud-name{font-size:15px;font-weight:500;color:var(--dark);display:flex;align-items:center;gap:8px}
+.bud-emoji{font-size:18px}
+.bud-amounts{text-align:right}
+.bud-spent{font-size:15px;font-weight:600;color:var(--dark)}
+.bud-total{font-size:12px;color:var(--mid);margin-top:2px}
+.bud-fill.over{background:linear-gradient(90deg,#EF4444,#DC2626)}
+.bud-fill.warn{background:linear-gradient(90deg,#F59E0B,#D97706)}
+.bud-fill.ok{background:linear-gradient(90deg,#10B981,#059669)}
+.bud-fill.blue{background:linear-gradient(90deg,#2563EB,#1D4ED8)}
+.alert-card{background:#FEF2F2;border:1px solid #FECACA;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.alert-icon{font-size:20px}
+.alert-text{font-size:13px;color:#991B1B;font-weight:500}
+
+/* Goals */
+#goals{background:var(--bg)}
+.goal-header{background:linear-gradient(145deg,#064E3B,#10B981);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.goal-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.goal-card{background:white;border-radius:20px;padding:18px;border:1px solid var(--border);margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04);cursor:pointer;transition:all 0.2s}
+.goal-card:active{transform:scale(0.98)}
+.goal-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.goal-ico{width:48px;height:48px;border-radius:14px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:22px}
+.goal-title{font-size:16px;font-weight:600;color:var(--dark)}
+.goal-deadline{font-size:12px;color:var(--mid);margin-top:2px}
+.goal-amounts{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.goal-saved{font-size:14px;color:var(--mid)}
+.goal-saved span{color:var(--green);font-weight:600}
+.goal-target{font-size:14px;font-weight:700;color:var(--dark)}
+.add-goal-btn{width:100%;background:var(--blue-light);border:2px dashed rgba(37,99,235,0.3);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;color:var(--blue);transition:all 0.2s}
+.add-goal-btn:active{transform:scale(0.98)}
+
+/* Profile */
+#profile{background:var(--bg)}
+.prof-header{background:linear-gradient(145deg,#0F172A,#1E293B);padding:44px 20px 40px;text-align:center;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.ph-circle{position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);top:-80px;left:-60px}
+.prof-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#10B981);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;border:3px solid rgba(255,255,255,0.15);position:relative}
+.prof-name{font-size:20px;font-weight:600;color:white}
+.prof-email{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px}
+.prof-badge{display:inline-block;background:rgba(16,185,129,0.2);color:#6EE7B7;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-top:8px;border:1px solid rgba(16,185,129,0.2)}
+.settings-section{background:white;border-radius:20px;border:1px solid var(--border);overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.settings-row{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.settings-row:last-child{border-bottom:none}
+.settings-row:active{background:#f8faff}
+.sr-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.sr-text{flex:1}
+.sr-label{font-size:14px;font-weight:500;color:var(--dark)}
+.sr-sub{font-size:12px;color:var(--mid);margin-top:1px}
+.sr-right{font-size:13px;color:var(--mid)}
+.toggle{width:44px;height:24px;background:#E2E8F0;border-radius:12px;position:relative;cursor:pointer;transition:background 0.25s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;background:white;border-radius:50%;transition:transform 0.25s;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.toggle.on .toggle-thumb{transform:translateX(20px)}
+.btn-logout{width:100%;background:#FEF2F2;border:1px solid #FECACA;border-radius:14px;padding:15px;color:#DC2626;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:4px}
+.btn-logout:active{transform:scale(0.98)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity 0.3s;width:375px;left:50%;transform:translateX(-50%)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{background:white;border-radius:28px 28px 0 0;padding:24px 20px 40px;width:100%;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1)}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:#E2E8F0;border-radius:2px;margin:0 auto 20px}
+.modal-title{font-size:20px;font-weight:600;color:var(--dark);margin-bottom:20px}
+.amount-display{background:var(--blue-light);border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.amount-label{font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.amount-value{font-family:'DM Serif Display',serif;font-size:36px;color:var(--blue)}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:8px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:13px;font-weight:500;color:var(--mid);cursor:pointer;transition:all 0.2s}
+.chip.selected{background:var(--blue);border-color:var(--blue);color:white}
+
+/* Notifications */
+#notifs{background:var(--bg)}
+.notif-header{background:var(--dark2);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.notif-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.notif-item{background:white;border-radius:16px;padding:16px;margin-bottom:10px;border:1px solid var(--border);display:flex;gap:12px;cursor:pointer;transition:all 0.2s}
+.notif-item.unread{border-left:3px solid var(--blue)}
+.notif-item:active{transform:scale(0.98)}
+.notif-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notif-content{flex:1}
+.notif-title{font-size:14px;font-weight:600;color:var(--dark)}
+.notif-body{font-size:12px;color:var(--mid);margin-top:3px;line-height:1.5}
+.notif-time{font-size:11px;color:var(--light);margin-top:6px}
+
+/* AI Insights */
+#insights{background:var(--bg)}
+.ai-header{background:linear-gradient(145deg,#312E81,#4F46E5);padding:44px 20px 24px;border-radius:0 0 28px 28px}
+.ai-header h2{font-size:24px;color:white;font-weight:600;margin-top:8px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border-radius:20px;padding:5px 12px;margin-top:10px}
+.ai-badge span{font-size:12px;color:white;font-weight:500}
+.insight-card{background:white;border-radius:20px;padding:18px;border:1px solid var(--border);margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.insight-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.insight-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.insight-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.insight-title{font-size:15px;font-weight:600;color:var(--dark)}
+.insight-body{font-size:13px;color:var(--mid);line-height:1.6}
+.insight-action{margin-top:12px;font-size:13px;color:var(--blue);font-weight:600;cursor:pointer}
+
+.back-btn{position:absolute;top:50px;left:16px;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:white;transition:all 0.2s}
+.back-btn:active{transform:scale(0.9)}
+</style>
+
+<h2 class="sr-only">FinanceFlow – Interactive mobile app prototype with 8 screens including dashboard, expenses, income, budget, goals, and profile</h2>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px 0 20px">
+<p style="font-size:12px;color:var(--color-text-secondary);text-align:center;letter-spacing:0.5px;text-transform:uppercase">FinanceFlow · Interactive Prototype</p>
+
+<div class="phone">
+  <div class="notch"><div class="notch-cam"></div></div>
+
+  <!-- SPLASH -->
+  <div class="screen active" id="splash">
+    <div class="splash-bg">
+      <div class="splash-circle sc1"></div>
+      <div class="splash-circle sc2"></div>
+      <div class="splash-circle sc3"></div>
+    </div>
+    <div class="splash-content">
+      <div class="splash-logo">💸</div>
+      <div class="splash-title">FinanceFlow</div>
+      <div class="splash-tag">Smart Money Management</div>
+      <div class="splash-loader"><div class="splash-fill"></div></div>
+      <button class="splash-btn" onclick="go('login')">Get Started →</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="screen" id="login">
+    <div class="login-hero">
+      <div class="lh-circle"></div><div class="lh-circle2"></div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@example.com" value="alex@financeflow.app">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••" value="password">
+      </div>
+      <div class="forgot"><a>Forgot Password?</a></div>
+      <button class="btn-primary" onclick="go('dashboard')">Sign In</button>
+      <div class="divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="btn-social" onclick="go('dashboard')">🍎 Apple</button>
+        <button class="btn-social" onclick="go('dashboard')">🔵 Google</button>
+      </div>
+      <div class="login-footer">
+        <p>No account? <a onclick="go('dashboard')">Sign up free</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="screen" id="dashboard">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span class="sb-ico">●●●</span><span class="sb-ico">WiFi</span><span class="sb-ico">🔋</span></div></div>
+    <div class="dash-header">
+      <div class="dh-bg"></div><div class="dh-bg2"></div>
+      <div class="dh-top">
+        <div class="dh-greeting"><p>Good morning 👋</p><h3>Alex Johnson</h3></div>
+        <div class="dh-avatar" onclick="go('profile')">👤</div>
+      </div>
+      <div class="balance-card">
+        <div class="bc-label">Total Balance</div>
+        <div class="bc-amount">$24,850.00</div>
+        <div class="bc-row">
+          <div class="bc-item"><div class="bc-item-label">↑ Income</div><div class="bc-item-val income">$6,200</div></div>
+          <div class="bc-item"><div class="bc-item-label">↓ Expenses</div><div class="bc-item-val expense">$2,840</div></div>
+          <div class="bc-item"><div class="bc-item-label">💹 Savings</div><div class="bc-item-val" style="color:#93C5FD">$3,360</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="savings-section">
+        <div class="section-header"><span class="section-title">Savings Progress</span><span class="section-link" onclick="go('goals')">See Goals</span></div>
+        <div class="savings-card">
+          <div class="savings-row"><span class="savings-goal">🖥 New Laptop</span><span class="savings-pct">72%</span></div>
+          <div class="prog-bar"><div class="prog-fill blue" style="width:72%"></div></div>
+          <div class="prog-labels"><span>$1,080 saved</span><span>$1,500</span></div>
+          <div style="margin-top:14px">
+          <div class="savings-row"><span class="savings-goal">🏖 Vacation Fund</span><span class="savings-pct">45%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div>
+          <div class="prog-labels"><span>$900 saved</span><span>$2,000</span></div>
+          </div>
+          <div style="margin-top:14px">
+          <div class="savings-row"><span class="savings-goal">🏍 New Bike</span><span class="savings-pct">30%</span></div>
+          <div class="prog-bar"><div class="prog-fill amber" style="width:30%"></div></div>
+          <div class="prog-labels"><span>$450 saved</span><span>$1,500</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <div class="section-header"><span class="section-title">Quick Actions</span></div>
+        <div class="qa-grid">
+          <div class="qa-btn" onclick="openModal('expense-modal')"><div class="qa-icon blue">➖</div><span class="qa-label">Add Expense</span></div>
+          <div class="qa-btn" onclick="openModal('income-modal')"><div class="qa-icon green">➕</div><span class="qa-label">Add Income</span></div>
+          <div class="qa-btn" onclick="go('goals')"><div class="qa-icon purple">🎯</div><span class="qa-label">Set Goal</span></div>
+        </div>
+      </div>
+      <div class="txn-list">
+        <div class="section-header"><span class="section-title">Recent Transactions</span><span class="section-link" onclick="go('expenses')">See All</span></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#FEF3C7">🛒</div><div class="txn-info"><div class="txn-name">Whole Foods</div><div class="txn-cat">Groceries · Today</div></div><div class="txn-amount neg">-$84.20</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#DCFCE7">💼</div><div class="txn-info"><div class="txn-name">Salary Deposit</div><div class="txn-cat">Income · Yesterday</div></div><div class="txn-amount pos">+$4,200</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#EDE9FE">🎬</div><div class="txn-info"><div class="txn-name">Netflix</div><div class="txn-cat">Entertainment · Mon</div></div><div class="txn-amount neg">-$15.99</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#DBEAFE">🚗</div><div class="txn-info"><div class="txn-name">Uber</div><div class="txn-cat">Transport · Mon</div></div><div class="txn-amount neg">-$22.50</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#FCE7F3">💡</div><div class="txn-info"><div class="txn-name">Electricity Bill</div><div class="txn-cat">Bills · Sun</div></div><div class="txn-amount neg">-$98.00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPENSES -->
+  <div class="screen" id="expenses">
+    <div class="exp-header">
+      <div class="back-btn" onclick="go('dashboard')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2>Expenses</h2>
+      <p>April 2025 · $2,840 spent</p>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="chart-card">
+        <div class="chart-title">Spending Breakdown</div>
+        <div class="pie-wrap">
+          <svg class="pie-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#2563EB" stroke-width="24" stroke-dasharray="108 181" stroke-dashoffset="0"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#10B981" stroke-width="24" stroke-dasharray="65 224" stroke-dashoffset="-108"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="24" stroke-dasharray="50 239" stroke-dashoffset="-173"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#EF4444" stroke-width="24" stroke-dasharray="40 249" stroke-dashoffset="-223"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#8B5CF6" stroke-width="24" stroke-dasharray="26 263" stroke-dashoffset="-263"/>
+            <circle cx="60" cy="60" r="50" fill="white"/>
+            <text x="60" y="56" text-anchor="middle" font-size="10" fill="#64748B" font-family="DM Sans,sans-serif">Total</text>
+            <text x="60" y="70" text-anchor="middle" font-size="13" fill="#0F172A" font-weight="600" font-family="DM Sans,sans-serif">$2,840</text>
+          </svg>
+          <div class="pie-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#2563EB"></div><span class="legend-text">Food</span><span class="legend-val">$854</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10B981"></div><span class="legend-text">Shopping</span><span class="legend-val">$512</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div><span class="legend-text">Transport</span><span class="legend-val">$398</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#EF4444"></div><span class="legend-text">Bills</span><span class="legend-val">$318</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div><span class="legend-text">Entertain</span><span class="legend-val">$204</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card selected"><div class="cat-emoji">🍔</div><div class="cat-name">Food</div><div class="cat-amount">$854</div></div>
+        <div class="cat-card"><div class="cat-emoji">🛍</div><div class="cat-name">Shopping</div><div class="cat-amount">$512</div></div>
+        <div class="cat-card"><div class="cat-emoji">🚗</div><div class="cat-name">Transport</div><div class="cat-amount">$398</div></div>
+        <div class="cat-card"><div class="cat-emoji">💡</div><div class="cat-name">Bills</div><div class="cat-amount">$318</div></div>
+        <div class="cat-card"><div class="cat-emoji">🎬</div><div class="cat-name">Entertain</div><div class="cat-amount">$204</div></div>
+        <div class="cat-card"><div class="cat-emoji">🏥</div><div class="cat-name">Health</div><div class="cat-amount">$554</div></div>
+      </div>
+      <div class="txn-list">
+        <div class="section-header"><span class="section-title">Food Expenses</span></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#FEF3C7">🛒</div><div class="txn-info"><div class="txn-name">Whole Foods</div><div class="txn-cat">Today, 11:30 AM</div></div><div class="txn-amount neg">-$84.20</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#FEF3C7">☕</div><div class="txn-info"><div class="txn-name">Starbucks</div><div class="txn-cat">Yesterday, 8:10 AM</div></div><div class="txn-amount neg">-$6.80</div></div>
+        <div class="txn-item"><div class="txn-icon" style="background:#FEF3C7">🍕</div><div class="txn-info"><div class="txn-name">Dominos Pizza</div><div class="txn-cat">Mon, 7:45 PM</div></div><div class="txn-amount neg">-$24.99</div></div>
+      </div>
+    </div>
+    <div class="fab" onclick="openModal('expense-modal')">＋</div>
+  </div>
+
+  <!-- INCOME -->
+  <div class="screen" id="income">
+    <div class="inc-header">
+      <div class="back-btn" onclick="go('dashboard')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2>Income</h2>
+      <p>April 2025</p>
+      <div class="total-badge"><span>Total: $6,200 this month ↑ 12%</span></div>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="bar-chart">
+        <div class="chart-title">Monthly Income Trend</div>
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:52px"></div><span class="bar-label">Nov</span></div>
+          <div class="bar-col"><div class="bar" style="height:65px"></div><span class="bar-label">Dec</span></div>
+          <div class="bar-col"><div class="bar" style="height:48px"></div><span class="bar-label">Jan</span></div>
+          <div class="bar-col"><div class="bar" style="height:70px"></div><span class="bar-label">Feb</span></div>
+          <div class="bar-col"><div class="bar" style="height:60px"></div><span class="bar-label">Mar</span></div>
+          <div class="bar-col"><div class="bar" style="height:88px;background:linear-gradient(180deg,#34D399,#10B981)"></div><span class="bar-label" style="color:#10B981;font-weight:600">Apr</span></div>
+        </div>
+      </div>
+      <div class="section-header"><span class="section-title">Income Sources</span></div>
+      <div class="inc-card"><div class="inc-icon" style="background:#DBEAFE">💼</div><div class="inc-info"><div class="inc-name">Monthly Salary</div><div class="inc-sub">Acme Corp · Apr 1</div></div><div class="inc-amount">+$4,200</div></div>
+      <div class="inc-card"><div class="inc-icon" style="background:#EDE9FE">💻</div><div class="inc-info"><div class="inc-name">Freelance Project</div><div class="inc-sub">Design work · Apr 8</div></div><div class="inc-amount">+$1,200</div></div>
+      <div class="inc-card"><div class="inc-icon" style="background:#DCFCE7">📈</div><div class="inc-info"><div class="inc-name">Investment Returns</div><div class="inc-sub">S&P 500 ETF · Apr 15</div></div><div class="inc-amount">+$650</div></div>
+      <div class="inc-card"><div class="inc-icon" style="background:#FEF3C7">🎁</div><div class="inc-info"><div class="inc-name">Other Income</div><div class="inc-sub">Side gig · Apr 20</div></div><div class="inc-amount">+$150</div></div>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="screen" id="budget">
+    <div class="bud-header">
+      <div class="back-btn" onclick="go('dashboard')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2>Budget Planner</h2>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px">April 2025 · 18 days remaining</p>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="alert-card">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <div class="alert-text">Food budget exceeded by $104!</div>
+          <div style="font-size:12px;color:#B91C1C;margin-top:2px">Reduce dining out this week</div>
+        </div>
+      </div>
+      <div class="section-header"><span class="section-title">Monthly Budgets</span></div>
+      <div class="bud-card">
+        <div class="bud-row"><div class="bud-name"><span class="bud-emoji">🍔</span> Food & Dining</div><div class="bud-amounts"><div class="bud-spent" style="color:#EF4444">$854</div><div class="bud-total">of $750</div></div></div>
+        <div class="prog-bar"><div class="prog-fill bud-fill over" style="width:100%"></div></div>
+        <div class="prog-labels"><span style="color:#EF4444;font-weight:600">Overspent by $104</span><span>$750 budget</span></div>
+      </div>
+      <div class="bud-card">
+        <div class="bud-row"><div class="bud-name"><span class="bud-emoji">🛍</span> Shopping</div><div class="bud-amounts"><div class="bud-spent" style="color:#F59E0B">$512</div><div class="bud-total">of $600</div></div></div>
+        <div class="prog-bar"><div class="prog-fill bud-fill warn" style="width:85%"></div></div>
+        <div class="prog-labels"><span style="color:#D97706;font-weight:600">$88 remaining</span><span>$600 budget</span></div>
+      </div>
+      <div class="bud-card">
+        <div class="bud-row"><div class="bud-name"><span class="bud-emoji">🚗</span> Transport</div><div class="bud-amounts"><div class="bud-spent">$398</div><div class="bud-total">of $500</div></div></div>
+        <div class="prog-bar"><div class="prog-fill bud-fill ok" style="width:80%"></div></div>
+        <div class="prog-labels"><span style="color:#10B981;font-weight:600">$102 remaining</span><span>$500 budget</span></div>
+      </div>
+      <div class="bud-card">
+        <div class="bud-row"><div class="bud-name"><span class="bud-emoji">💡</span> Bills</div><div class="bud-amounts"><div class="bud-spent">$318</div><div class="bud-total">of $400</div></div></div>
+        <div class="prog-bar"><div class="prog-fill bud-fill blue" style="width:79%"></div></div>
+        <div class="prog-labels"><span style="color:#2563EB;font-weight:600">$82 remaining</span><span>$400 budget</span></div>
+      </div>
+      <div class="bud-card">
+        <div class="bud-row"><div class="bud-name"><span class="bud-emoji">🎬</span> Entertainment</div><div class="bud-amounts"><div class="bud-spent">$204</div><div class="bud-total">of $300</div></div></div>
+        <div class="prog-bar"><div class="prog-fill bud-fill ok" style="width:68%"></div></div>
+        <div class="prog-labels"><span style="color:#10B981;font-weight:600">$96 remaining</span><span>$300 budget</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="screen" id="goals">
+    <div class="goal-header">
+      <div class="back-btn" onclick="go('dashboard')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2>Savings Goals</h2>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px">3 active goals · $2,430 saved total</p>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-ico">🖥</div>
+          <div><div class="goal-title">New Laptop</div><div class="goal-deadline">⏰ 23 days left · Dec 31, 2025</div></div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill blue" style="width:72%"></div></div>
+        <div class="goal-amounts"><span class="goal-saved">Saved <span>$1,080</span></span><span class="goal-target">$1,500</span></div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-ico" style="background:#ECFDF5">🏖</div>
+          <div><div class="goal-title">Vacation Fund</div><div class="goal-deadline">⏰ 62 days left · Jun 30, 2025</div></div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div>
+        <div class="goal-amounts"><span class="goal-saved">Saved <span>$900</span></span><span class="goal-target">$2,000</span></div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-ico" style="background:#FEF3C7">🏍</div>
+          <div><div class="goal-title">New Bike</div><div class="goal-deadline">⏰ 92 days left · Jul 31, 2025</div></div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill amber" style="width:30%"></div></div>
+        <div class="goal-amounts"><span class="goal-saved">Saved <span>$450</span></span><span class="goal-target">$1,500</span></div>
+      </div>
+      <div class="add-goal-btn" onclick="openModal('goal-modal')">＋ Add New Goal</div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="profile">
+    <div class="prof-header">
+      <div class="ph-circle"></div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <div class="prof-avatar">👤</div>
+      <div class="prof-name">Alex Johnson</div>
+      <div class="prof-email">alex@financeflow.app</div>
+      <div class="prof-badge">✦ Premium Member</div>
+    </div>
+    <div class="content" style="padding-top:20px">
+      <div class="settings-section">
+        <div class="settings-row" onclick="go('notifs')">
+          <div class="sr-icon" style="background:#EFF4FF;font-size:16px">🔔</div>
+          <div class="sr-text"><div class="sr-label">Notifications</div><div class="sr-sub">Manage alerts</div></div>
+          <span class="sr-right">›</span>
+        </div>
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#FEF3C7">💱</div>
+          <div class="sr-text"><div class="sr-label">Currency</div><div class="sr-sub">USD – US Dollar</div></div>
+          <span class="sr-right">›</span>
+        </div>
+        <div class="settings-row" onclick="go('insights')">
+          <div class="sr-icon" style="background:#EDE9FE">🤖</div>
+          <div class="sr-text"><div class="sr-label">AI Spending Insights</div><div class="sr-sub">Smart suggestions</div></div>
+          <span class="sr-right">›</span>
+        </div>
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#F1F5F9">🌙</div>
+          <div class="sr-text"><div class="sr-label">Dark Mode</div><div class="sr-sub">System default</div></div>
+          <div class="toggle" id="dark-toggle" onclick="toggleSwitch('dark-toggle')"><div class="toggle-thumb"></div></div>
+        </div>
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#DCFCE7">📳</div>
+          <div class="sr-text"><div class="sr-label">Push Notifications</div><div class="sr-sub">Budget alerts, tips</div></div>
+          <div class="toggle on" id="notif-toggle" onclick="toggleSwitch('notif-toggle')"><div class="toggle-thumb"></div></div>
+        </div>
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#FCE7F3">🔒</div>
+          <div class="sr-text"><div class="sr-label">Face ID Login</div><div class="sr-sub">Biometric authentication</div></div>
+          <div class="toggle on" id="faceid-toggle" onclick="toggleSwitch('faceid-toggle')"><div class="toggle-thumb"></div></div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#F1F5F9">📋</div>
+          <div class="sr-text"><div class="sr-label">Privacy Policy</div></div>
+          <span class="sr-right">›</span>
+        </div>
+        <div class="settings-row">
+          <div class="sr-icon" style="background:#F1F5F9">❓</div>
+          <div class="sr-text"><div class="sr-label">Help & Support</div></div>
+          <span class="sr-right">›</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="go('login')">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="screen" id="notifs">
+    <div class="notif-header">
+      <div class="back-btn" onclick="go('profile')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2 style="color:white;font-size:24px;font-weight:600;margin-top:8px">Notifications</h2>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:4px">3 unread</p>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="notif-item unread"><div class="notif-ico" style="background:#FEE2E2">⚠️</div><div class="notif-content"><div class="notif-title">Budget Alert!</div><div class="notif-body">Your Food budget has been exceeded by $104. Consider reducing dining out.</div><div class="notif-time">5 minutes ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-ico" style="background:#DCFCE7">💰</div><div class="notif-content"><div class="notif-title">Salary Received</div><div class="notif-body">$4,200 has been credited to your account from Acme Corp.</div><div class="notif-time">2 hours ago</div></div></div>
+      <div class="notif-item unread"><div class="notif-ico" style="background:#EDE9FE">🎯</div><div class="notif-content"><div class="notif-title">Goal Milestone!</div><div class="notif-body">You're 72% of the way to your New Laptop goal. Keep going!</div><div class="notif-time">Yesterday</div></div></div>
+      <div class="notif-item"><div class="notif-ico" style="background:#EFF4FF">📊</div><div class="notif-content"><div class="notif-title">Weekly Summary Ready</div><div class="notif-body">Your spending report for last week is now available to view.</div><div class="notif-time">2 days ago</div></div></div>
+      <div class="notif-item"><div class="notif-ico" style="background:#FEF3C7">💡</div><div class="notif-content"><div class="notif-title">AI Tip of the Day</div><div class="notif-body">You spend 30% more on weekends. Set weekend spending limits to save $120/month.</div><div class="notif-time">3 days ago</div></div></div>
+    </div>
+  </div>
+
+  <!-- AI INSIGHTS -->
+  <div class="screen" id="insights">
+    <div class="ai-header">
+      <div class="back-btn" onclick="go('profile')">←</div>
+      <div class="status-bar" style="background:transparent"><span class="status-time" style="color:white">9:41</span></div>
+      <h2>AI Insights</h2>
+      <div class="ai-badge"><span>🤖 Powered by FinanceAI</span></div>
+    </div>
+    <div class="content" style="padding-top:16px">
+      <div class="insight-card">
+        <div class="insight-top"><div class="insight-ico" style="background:#FEE2E2">🚨</div><div><div class="insight-label" style="color:#DC2626">Overspending Alert</div><div class="insight-title">Food costs too high</div></div></div>
+        <div class="insight-body">You're spending 35% more on food than last month. Your weekend dining accounts for 62% of this increase. Try meal prepping on Sundays.</div>
+        <div class="insight-action">→ View Food Expenses</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-top"><div class="insight-ico" style="background:#DCFCE7">💡</div><div><div class="insight-label" style="color:#059669">Savings Opportunity</div><div class="insight-title">You could save $240/month</div></div></div>
+        <div class="insight-body">Based on your patterns, switching your Netflix + Spotify to a bundle plan could save $12/mo. Reducing 2 Uber rides/week saves $180/mo.</div>
+        <div class="insight-action">→ See All Tips</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-top"><div class="insight-ico" style="background:#EDE9FE">📈</div><div><div class="insight-label" style="color:#7C3AED">Investment Insight</div><div class="insight-title">Great savings rate!</div></div></div>
+        <div class="insight-body">Your 54% savings rate this month is excellent. You're on track to hit your Laptop goal 8 days early. Consider boosting your Vacation fund next.</div>
+        <div class="insight-action">→ Review Goals</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-top"><div class="insight-ico" style="background:#FEF3C7">🔮</div><div><div class="insight-label" style="color:#D97706">Forecast</div><div class="insight-title">Predicted month-end balance</div></div></div>
+        <div class="insight-body">Based on your spending velocity, you'll end April with approximately $27,200 — up $2,350 from March. Your best month in 6 months.</div>
+        <div class="insight-action">→ See Full Forecast</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav" id="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="navTo('dashboard','nav-home')">
+      <div class="nav-icon">🏠</div><span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" id="nav-exp" onclick="navTo('expenses','nav-exp')">
+      <div class="nav-icon">📊</div><span class="nav-label">Expenses</span>
+    </div>
+    <div class="nav-item" id="nav-bud" onclick="navTo('budget','nav-bud')">
+      <div class="nav-icon">💳</div><span class="nav-label">Budget</span>
+    </div>
+    <div class="nav-item" id="nav-gol" onclick="navTo('goals','nav-gol')">
+      <div class="nav-icon">🎯</div><span class="nav-label">Goals</span>
+    </div>
+    <div class="nav-item" id="nav-pro" onclick="navTo('profile','nav-pro')">
+      <div class="nav-icon">👤</div><span class="nav-label">Profile</span>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="expense-modal" onclick="closeModalIfBg(event,'expense-modal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Add Expense</div>
+      <div class="amount-display"><div class="amount-label">Amount</div><div class="amount-value" id="exp-amount">$0.00</div></div>
+      <div style="margin-bottom:16px">
+        <div class="form-label" style="margin-bottom:8px">Category</div>
+        <div class="cat-chips">
+          <div class="chip selected">🍔 Food</div>
+          <div class="chip">🛍 Shopping</div>
+          <div class="chip">🚗 Transport</div>
+          <div class="chip">💡 Bills</div>
+          <div class="chip">🎬 Entertain</div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><input type="text" class="form-input" placeholder="What did you spend on?"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','1')">1</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','2')">2</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','3')">3</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','4')">4</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','5')">5</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','6')">6</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','7')">7</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','8')">8</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','9')">9</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark)">.</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--dark);font-weight:500" onclick="addDigit('exp-amount','0')">0</button>
+        <button style="background:#F1F5F9;border:none;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;font-family:var(--font);color:var(--mid)" onclick="clearDigit('exp-amount')">⌫</button>
+      </div>
+      <button class="btn-primary" onclick="closeModal('expense-modal')">Add Expense</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="income-modal" onclick="closeModalIfBg(event,'income-modal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Add Income</div>
+      <div class="amount-display" style="background:#ECFDF5"><div class="amount-label" style="color:#059669">Amount</div><div class="amount-value" style="color:#059669" id="inc-amount">$0.00</div></div>
+      <div class="form-group"><label class="form-label">Source</label>
+        <div class="cat-chips">
+          <div class="chip selected">💼 Salary</div>
+          <div class="chip">💻 Freelance</div>
+          <div class="chip">📈 Investment</div>
+          <div class="chip">🎁 Other</div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><input type="text" class="form-input" placeholder="Income description"></div>
+      <button class="btn-primary" style="background:linear-gradient(135deg,#10B981,#059669);box-shadow:0 6px 20px rgba(16,185,129,0.35)" onclick="closeModal('income-modal')">Add Income</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="goal-modal" onclick="closeModalIfBg(event,'goal-modal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">New Savings Goal</div>
+      <div class="form-group"><label class="form-label">Goal Name</label><input type="text" class="form-input" placeholder="e.g. New iPhone"></div>
+      <div class="form-group"><label class="form-label">Target Amount</label><input type="text" class="form-input" placeholder="$0.00"></div>
+      <div class="form-group"><label class="form-label">Target Date</label><input type="date" class="form-input"></div>
+      <div class="form-group"><label class="form-label">Icon</label>
+        <div class="cat-chips">
+          <div class="chip selected">📱</div><div class="chip">🏠</div><div class="chip">✈️</div><div class="chip">🚗</div><div class="chip">💍</div><div class="chip">🎓</div>
+        </div>
+      </div>
+      <button class="btn-primary" style="background:linear-gradient(135deg,#10B981,#059669);box-shadow:0 6px 20px rgba(16,185,129,0.35)" onclick="closeModal('goal-modal')">Create Goal</button>
+    </div>
+  </div>
+
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;max-width:375px">
+  <button onclick="go('splash')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Splash</button>
+  <button onclick="go('login')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Login</button>
+  <button onclick="navTo('dashboard','nav-home')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Dashboard</button>
+  <button onclick="navTo('expenses','nav-exp')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Expenses</button>
+  <button onclick="navTo('income','nav-exp')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Income</button>
+  <button onclick="navTo('budget','nav-bud')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Budget</button>
+  <button onclick="navTo('goals','nav-gol')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Goals</button>
+  <button onclick="navTo('profile','nav-pro')" style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Profile</button>
+  <button onclick="go('insights')" style="background:rgba(37,99,235,0.3);color:#93C5FD;border:1px solid rgba(37,99,235,0.4);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">AI Insights ✦</button>
+  <button onclick="go('notifs')" style="background:rgba(37,99,235,0.3);color:#93C5FD;border:1px solid rgba(37,99,235,0.4);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font)">Notifications ✦</button>
+</div>
+</div>
+
+<script>
+const mainScreens=['dashboard','expenses','income','budget','goals','profile'];
+const navScreens=['dashboard','expenses','budget','goals','profile'];
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.style.transform='translateX(30px)';
+  });
+  const t=document.getElementById(id);
+  if(t){t.classList.add('active');t.style.transform='translateX(0)'}
+  const nav=document.getElementById('bottom-nav');
+  if(mainScreens.includes(id)||id==='income'){nav.style.display='flex'}
+  else{nav.style.display='none'}
+  if(id==='splash'||id==='login'){nav.style.display='none'}
+}
+
+function navTo(screenId,navId){
+  go(screenId);
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const ni=document.getElementById(navId);
+  if(ni)ni.classList.add('active');
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+}
+function closeModalIfBg(e,id){
+  if(e.target===document.getElementById(id))closeModal(id);
+}
+
+function toggleSwitch(id){
+  document.getElementById(id).classList.toggle('on');
+}
+
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    this.closest('.cat-chips').querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+document.querySelectorAll('.cat-card').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.cat-card').forEach(x=>x.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+let amounts={};
+function addDigit(id,digit){
+  if(!amounts[id])amounts[id]='';
+  amounts[id]+=digit;
+  const v=parseFloat(amounts[id])||0;
+  document.getElementById(id).textContent='$'+v.toFixed(2);
+}
+function clearDigit(id){
+  if(!amounts[id])return;
+  amounts[id]=amounts[id].slice(0,-1);
+  const v=parseFloat(amounts[id])||0;
+  document.getElementById(id).textContent='$'+v.toFixed(2);
+}
+
+setTimeout(()=>{
+  const btn=document.querySelector('.splash-btn');
+  if(btn)btn.style.animation='fadeUp 0.6s ease forwards';
+},1800);
+</script>
